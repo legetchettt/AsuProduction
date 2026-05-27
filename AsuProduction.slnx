@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="1.0.1" />
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Project Path="AsuProduction/AsuProduction.csproj">
+    <BuildType Solution="Release|*" Project="Debug" />
+  </Project>
+</Solution>

@@ -1,0 +1,100 @@
+﻿<Window x:Class="AsuProduction.AddTaskForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить операцию" Height="440" Width="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- ШАПКА -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                <Border Background="{StaticResource AccentBrush}"
+                        CornerRadius="6" Width="30" Height="30" Margin="0,0,10,0">
+                    <TextBlock Text="⚙" FontSize="14"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Добавление операции"
+                               Foreground="White" FontSize="14" FontWeight="Bold"/>
+                    <TextBlock Text="Производственный маршрут заказа"
+                               Foreground="#6B7FA8" FontSize="10"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ФОРМА -->
+        <StackPanel Grid.Row="1" Margin="20,16,20,0">
+
+            <TextBlock Text="НАИМЕНОВАНИЕ ОПЕРАЦИИ"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ComboBox Name="OperationBox" Margin="0,0,0,14">
+                <ComboBoxItem Content="— выберите операцию —"
+                              IsEnabled="False" IsSelected="True"
+                              Foreground="{StaticResource TextMutedBrush}"/>
+                <ComboBoxItem Content="Резка металла"/>
+                <ComboBoxItem Content="Гибка"/>
+                <ComboBoxItem Content="Сварка"/>
+                <ComboBoxItem Content="Шлифовка"/>
+                <ComboBoxItem Content="Окраска"/>
+                <ComboBoxItem Content="Сборка"/>
+                <ComboBoxItem Content="Контроль качества"/>
+            </ComboBox>
+
+            <TextBlock Text="РАБОЧИЙ ЦЕНТР"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ComboBox Name="WorkCenterBox" Margin="0,0,0,14">
+                <ComboBoxItem Content="— выберите участок —"
+                              IsEnabled="False" IsSelected="True"
+                              Foreground="{StaticResource TextMutedBrush}"/>
+                <ComboBoxItem Content="Заготовительный участок"/>
+                <ComboBoxItem Content="Сварочный участок"/>
+                <ComboBoxItem Content="Малярный участок"/>
+                <ComboBoxItem Content="Сборочный участок"/>
+                <ComboBoxItem Content="ОТК"/>
+            </ComboBox>
+
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="130"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <TextBlock Text="НОРМО-ЧАСЫ"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox Name="NormHoursBox" Text="1"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="ИСПОЛНИТЕЛЬ"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox Name="WorkerBox"/>
+                </StackPanel>
+            </Grid>
+
+        </StackPanel>
+
+        <!-- КНОПКИ -->
+        <Border Grid.Row="2"
+                Background="{StaticResource Surface2Brush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="20,0">
+                <Button Content="Отмена" Style="{StaticResource BtnGhost}"
+                        Width="90" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="＋  Добавить" Style="{StaticResource BtnPrimary}"
+                        Width="120" Click="Save_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

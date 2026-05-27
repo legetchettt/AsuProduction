@@ -1,0 +1,320 @@
+﻿<Window x:Class="AsuProduction.OrderDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка заказа" Height="680" Width="920"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource SurfaceBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="54"/>
+        </Grid.RowDefinitions>
+
+        <!-- ══════════ ШАПКА ══════════ -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <Grid Margin="16,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{StaticResource AccentBrush}"
+                            CornerRadius="6" Width="30" Height="30"
+                            Margin="0,0,10,0">
+                        <TextBlock Text="№" Foreground="White"
+                                   FontSize="12" FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Name="TitleBlock" Text="Карточка заказа"
+                                   Foreground="White" FontSize="15"
+                                   FontWeight="Bold" LineHeight="18"/>
+                        <TextBlock Text="Детали · материалы · операции"
+                                   Foreground="#6B7FA8" FontSize="10"/>
+                    </StackPanel>
+                </StackPanel>
+                <!-- Статус-бейдж в шапке -->
+                <Border Grid.Column="1" x:Name="StatusBadge"
+                        Background="#1A365D" CornerRadius="12"
+                        Padding="12,4" VerticalAlignment="Center">
+                    <TextBlock Name="StatusBlock" Text="Новый"
+                               Foreground="#63B3ED"
+                               FontSize="12" FontWeight="SemiBold"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ══════════ ИНФО О ЗАКАЗЕ ══════════ -->
+        <Border Grid.Row="1"
+                Background="{StaticResource Surface2Brush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="ЗАКАЗЧИК"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold"
+                               Margin="0,0,0,3"/>
+                    <TextBlock Name="CustomerBlock"
+                               Foreground="{StaticResource TextBrush}"
+                               FontSize="13" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="ТИП ОБОРУДОВАНИЯ"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold"
+                               Margin="0,0,0,3"/>
+                    <TextBlock Name="EquipmentBlock"
+                               Foreground="{StaticResource TextBrush}"
+                               FontSize="13" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                    <TextBlock Text="МОДЕЛЬ МАШИНЫ"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold"
+                               Margin="0,0,0,3"/>
+                    <TextBlock Name="MachineBlock"
+                               Foreground="{StaticResource TextBrush}"
+                               FontSize="13" FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3">
+                    <TextBlock Text="СРОК СДАЧИ"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold"
+                               Margin="0,0,0,3"/>
+                    <TextBlock Name="DeliveryBlock"
+                               Foreground="{StaticResource TextBrush}"
+                               FontSize="13" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ══════════ ВКЛАДКИ ══════════ -->
+        <TabControl Grid.Row="2" Margin="12,10,12,0"
+                    Background="{StaticResource SurfaceBrush}"
+                    BorderBrush="{StaticResource BorderBrush}">
+
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="Background"      Value="Transparent"/>
+                    <Setter Property="Foreground"      Value="{StaticResource TextMutedBrush}"/>
+                    <Setter Property="FontSize"        Value="13"/>
+                    <Setter Property="Padding"         Value="14,8"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border x:Name="tabBorder"
+                                        Background="Transparent"
+                                        BorderThickness="0,0,0,2"
+                                        BorderBrush="Transparent"
+                                        Padding="{TemplateBinding Padding}">
+                                    <ContentPresenter ContentSource="Header"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="tabBorder" Property="BorderBrush"
+                                                Value="{StaticResource AccentBrush}"/>
+                                        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                    </Trigger>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </TabControl.Resources>
+
+            <!-- Вкладка 1: Материалы -->
+            <TabItem Header="📦  Материалы (BOM)">
+                <Grid Background="{StaticResource SurfaceBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="46"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            Background="{StaticResource Surface2Brush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center" Margin="8,0">
+                            <Button Content="＋  Добавить материал"
+                                    Style="{StaticResource BtnTeal}"
+                                    Margin="0,0,6,0"
+                                    Click="AddMaterial_Click"/>
+                            <Button Content="🗑  Удалить"
+                                    Style="{StaticResource BtnDanger}"
+                                    Click="DeleteMaterial_Click"/>
+                            <Button Content="🔒 Зарезервировать материалы"
+                                    Click="Reserve_Click"
+                                    Style="{StaticResource BtnGhost}"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="🔓 Снять резерв"
+                                    Click="Release_Click"
+                                    Style="{StaticResource BtnDanger}"
+                                    Margin="0,0,8,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1" Margin="8,8,8,0"
+                            CornerRadius="6">
+                        <DataGrid Name="MaterialsGrid"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  GridLinesVisibility="Horizontal">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Материал"
+                                                    Binding="{Binding MaterialName}"
+                                                    Width="*"/>
+                                <DataGridTextColumn Header="Марка стали"
+                                                    Binding="{Binding SteelGrade}"
+                                                    Width="130"/>
+                                <DataGridTextColumn Header="Количество"
+                                                    Binding="{Binding Quantity}"
+                                                    Width="100"/>
+                                <DataGridTextColumn Header="Ед. изм."
+                                                    Binding="{Binding Unit}"
+                                                    Width="80"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка 2: Операции -->
+            <TabItem Header="⚙  Производственные операции">
+                <Grid Background="{StaticResource SurfaceBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="46"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0"
+                            Background="{StaticResource Surface2Brush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="0,0,0,1">
+                        <StackPanel Orientation="Horizontal"
+                                    VerticalAlignment="Center" Margin="8,0">
+                            <Button Content="＋  Добавить операцию"
+                                    Style="{StaticResource BtnTeal}"
+                                    Margin="0,0,6,0"
+                                    Click="AddTask_Click"/>
+                            <Button Content="▶  Начать"
+                                    Style="{StaticResource BtnSuccess}"
+                                    Margin="0,0,6,0"
+                                    Click="StartTask_Click"/>
+                            <Button Content="✔  Завершить"
+                                    Style="{StaticResource BtnPrimary}"
+                                    Click="CompleteTask_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1" Margin="8,8,8,0"
+                            CornerRadius="6">
+                        <DataGrid Name="TasksGrid"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  GridLinesVisibility="Horizontal">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Операция"
+                                                    Binding="{Binding OperationName}"
+                                                    Width="*"/>
+                                <DataGridTextColumn Header="Рабочий центр"
+                                                    Binding="{Binding WorkCenter}"
+                                                    Width="140"/>
+                                <DataGridTextColumn Header="Норм/часы"
+                                                    Binding="{Binding NormHours}"
+                                                    Width="90"/>
+                                <DataGridTemplateColumn Header="Статус" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border x:Name="tb" CornerRadius="8"
+                                                    Padding="7,2" HorizontalAlignment="Left"
+                                                    Margin="4,0" Background="#2D3748">
+                                                <TextBlock x:Name="tt"
+                                                           Text="{Binding Status}"
+                                                           FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="#A0AEC0"/>
+                                            </Border>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="В работе">
+                                                    <Setter TargetName="tb" Property="Background" Value="#1A365D"/>
+                                                    <Setter TargetName="tt" Property="Foreground" Value="#63B3ED"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="Завершена">
+                                                    <Setter TargetName="tb" Property="Background" Value="#1C4532"/>
+                                                    <Setter TargetName="tt" Property="Foreground" Value="#68D391"/>
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Исполнитель"
+                                                    Binding="{Binding AssignedWorker}"
+                                                    Width="130"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <!-- ══════════ КНОПКИ ВНИЗУ ══════════ -->
+        <Border Grid.Row="3"
+                Background="{StaticResource Surface2Brush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="12,0">
+                <Button Content="🔍  ОТК"
+                        Style="{StaticResource BtnPurple}"
+                        Width="90" Margin="0,0,6,0"
+                        Click="Otk_Click"/>
+                <Button Content="🚀  Запустить в производство"
+                        Style="{StaticResource BtnSuccess}"
+                        Padding="14,0" Margin="0,0,6,0"
+                        Click="LaunchOrder_Click"/>
+                <Button Content="📄  PDF паспорт"
+                        Style="{StaticResource BtnWarning}"
+                        Padding="14,0" Margin="0,0,6,0"
+                        Click="GeneratePdf_Click"/>
+                <Button Content="Закрыть"
+                        Style="{StaticResource BtnGhost}"
+                        Width="90"
+                        Click="Close_Click"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>

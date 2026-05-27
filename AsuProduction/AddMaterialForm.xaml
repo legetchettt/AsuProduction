@@ -1,0 +1,94 @@
+﻿<Window x:Class="AsuProduction.AddMaterialForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить материал" Height="400" Width="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- ШАПКА -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                <Border Background="{StaticResource TealBrush}"
+                        CornerRadius="6" Width="30" Height="30" Margin="0,0,10,0">
+                    <TextBlock Text="📦" FontSize="14"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Добавление материала"
+                               Foreground="White" FontSize="14" FontWeight="Bold"/>
+                    <TextBlock Text="BOM — список материалов заказа"
+                               Foreground="#6B7FA8" FontSize="10"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ФОРМА -->
+        <StackPanel Grid.Row="1" Margin="20,16,20,0">
+
+            <TextBlock Text="НАИМЕНОВАНИЕ МАТЕРИАЛА"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox Name="MaterialNameBox" Margin="0,0,0,14"/>
+
+            <TextBlock Text="МАРКА СТАЛИ"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <ComboBox Name="SteelGradeBox" Margin="0,0,0,14">
+                <ComboBoxItem Content="— выберите марку —"
+                              IsEnabled="False" IsSelected="True"
+                              Foreground="{StaticResource TextMutedBrush}"/>
+                <ComboBoxItem Content="Ст3сп"/>
+                <ComboBoxItem Content="09Г2С"/>
+                <ComboBoxItem Content="30ХГСА"/>
+                <ComboBoxItem Content="65Г"/>
+                <ComboBoxItem Content="Другая"/>
+            </ComboBox>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="110"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <TextBlock Text="КОЛИЧЕСТВО"
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox Name="QuantityBox"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="ЕД. ИЗМ."
+                               Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ComboBox Name="UnitBox">
+                        <ComboBoxItem Content="кг" IsSelected="True"/>
+                        <ComboBoxItem Content="м"/>
+                        <ComboBoxItem Content="м²"/>
+                        <ComboBoxItem Content="шт"/>
+                        <ComboBoxItem Content="л"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <!-- КНОПКИ -->
+        <Border Grid.Row="2"
+                Background="{StaticResource Surface2Brush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="20,0">
+                <Button Content="Отмена" Style="{StaticResource BtnGhost}"
+                        Width="90" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="＋  Добавить" Style="{StaticResource BtnTeal}"
+                        Width="120" Click="Save_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

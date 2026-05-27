@@ -1,0 +1,83 @@
+﻿<Window x:Class="AsuProduction.EditStockForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактировать позицию" Height="380" Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                <Border Background="{StaticResource OrangeBrush}"
+                        CornerRadius="6" Width="30" Height="30" Margin="0,0,10,0">
+                    <TextBlock Text="✏" FontSize="14"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Редактирование позиции склада"
+                               Foreground="White" FontSize="13" FontWeight="Bold"/>
+                    <TextBlock Text="Обновите количество или параметры"
+                               Foreground="#6B7FA8" FontSize="10"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="20,16,20,0">
+            <TextBlock Text="НАИМЕНОВАНИЕ" Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox Name="NameBox" Margin="0,0,0,12"/>
+
+            <TextBlock Text="МАРКА СТАЛИ" Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox Name="GradeBox" Margin="0,0,0,12"/>
+
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="110"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                    <TextBlock Text="КОЛИЧЕСТВО" Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBox Name="QuantityBox"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="ЕД. ИЗМ." Foreground="{StaticResource TextMutedBrush}"
+                               FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ComboBox Name="UnitBox">
+                        <ComboBoxItem Content="кг" IsSelected="True"/>
+                        <ComboBoxItem Content="м"/>
+                        <ComboBoxItem Content="м²"/>
+                        <ComboBoxItem Content="шт"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="МИНИМАЛЬНЫЙ ОСТАТОК (порог «мало»)"
+                       Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox Name="MinBox" Margin="0,0,0,12"/>
+
+            <TextBlock Text="ПРИМЕЧАНИЯ" Foreground="{StaticResource TextMutedBrush}"
+                       FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+            <TextBox Name="NotesBox" Style="{StaticResource TextAreaStyle}" Height="50"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="{StaticResource Surface2Brush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="20,0">
+                <Button Content="Отмена" Style="{StaticResource BtnGhost}"
+                        Width="90" Margin="0,0,8,0" Click="Cancel_Click"/>
+                <Button Content="💾  Сохранить" Style="{StaticResource BtnOrange}"
+                        Width="120" Click="Save_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

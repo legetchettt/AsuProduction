@@ -1,0 +1,113 @@
+﻿<Window x:Class="AsuProduction.OrderForm"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новый заказ" Height="580" Width="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource SurfaceBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="60"/>
+        </Grid.RowDefinitions>
+
+        <!-- ШАПКА -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}">
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center" Margin="16,0">
+                <Border Background="{StaticResource SuccessBrush}"
+                        CornerRadius="6" Width="30" Height="30"
+                        Margin="0,0,10,0">
+                    <TextBlock Text="＋" Foreground="White"
+                               FontSize="16" FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Name="FormTitle" Text="Создание нового заказа"
+                               Foreground="White" FontSize="14"
+                               FontWeight="Bold" LineHeight="18"/>
+                    <TextBlock Text="Заполните все обязательные поля"
+                               Foreground="#6B7FA8" FontSize="10"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ФОРМА -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20,16,20,16">
+
+                <TextBlock Text="№ ЗАКАЗА" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <TextBox Name="NumberBox" Margin="0,0,0,14"/>
+
+                <TextBlock Text="ЗАКАЗЧИК" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <TextBox Name="CustomerBox" Margin="0,0,0,14"/>
+
+                <TextBlock Text="ТИП ОБОРУДОВАНИЯ" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <ComboBox Name="EquipmentTypeBox" Margin="0,0,0,14">
+                    <ComboBoxItem Content="— выберите тип —"
+                                  IsEnabled="False" IsSelected="True"
+                                  Foreground="{StaticResource TextMutedBrush}"/>
+                    <ComboBoxItem Content="Ковш усиленный"/>
+                    <ComboBoxItem Content="Ковш стандартный"/>
+                    <ComboBoxItem Content="Отвал прямой"/>
+                    <ComboBoxItem Content="Отвал поворотный"/>
+                    <ComboBoxItem Content="Вилы паллетные"/>
+                    <ComboBoxItem Content="Грейфер"/>
+                    <ComboBoxItem Content="Захват для брёвен"/>
+                </ComboBox>
+
+                <TextBlock Text="МОДЕЛЬ БАЗОВОЙ МАШИНЫ" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <ComboBox Name="MachineModelBox" Margin="0,0,0,14">
+                    <ComboBoxItem Content="— выберите модель —"
+                                  IsEnabled="False" IsSelected="True"
+                                  Foreground="{StaticResource TextMutedBrush}"/>
+                    <ComboBoxItem Content="МТЗ-82"/>
+                    <ComboBoxItem Content="МТЗ-1221"/>
+                    <ComboBoxItem Content="Т-170"/>
+                    <ComboBoxItem Content="Амкодор 332"/>
+                    <ComboBoxItem Content="Liebherr L556"/>
+                    <ComboBoxItem Content="Другая"/>
+                </ComboBox>
+
+                <TextBlock Text="СРОК СДАЧИ" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <DatePicker Name="DeliveryDatePicker" Margin="0,0,0,14"/>
+
+                <TextBlock Text="ПРИМЕЧАНИЯ" Foreground="{StaticResource TextMutedBrush}"
+                           FontSize="10" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                <TextBox Name="NotesBox"
+                         Style="{StaticResource TextAreaStyle}"
+                         MinHeight="80" Margin="0,0,0,4"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- КНОПКИ -->
+        <Border Grid.Row="2"
+                Background="{StaticResource Surface2Brush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Margin="20,0">
+                <Button Content="Отмена"
+                        Style="{StaticResource BtnGhost}"
+                        Width="90" Margin="0,0,8,0"
+                        Click="Cancel_Click"/>
+                <Button Content="💾  Сохранить"
+                        Style="{StaticResource BtnSuccess}"
+                        Width="120"
+                        Click="Save_Click"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>
